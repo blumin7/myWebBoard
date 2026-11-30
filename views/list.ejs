@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판</title>
+</head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Oxanium:wght@200..800&display=swap');
+h1 {
+    font-family: "Jua", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+a:link { color: black; text-decoration: none ;}
+a:visited { color: black; }
+.link:hover { background-color: azure; }
+</style>
+<style>
+    table { width: 600px; }   
+</style>
+
+<body>
+    <h1>게시판</h1>
+    <table id="list">
+        <tr>
+            <td>번호</td>
+            <td>작성자</td>
+            <td>제목</td>
+            <td>작성일</td>
+            <td>조회</td>
+        </tr>
+        <% let n = rows.length;
+        for( let i = 0 ; i < n ; i++ ) { 
+            let row = rows[i];
+        %>
+        <tr class="link">            
+            <td><%=row.idx%></td>
+            <td><%=row.userid%></td>
+            <td><a href="/board/view/<%=row.idx%>?p=<%=page%>"><%=row.title%></a></td>            
+            <td><%=row.reg_date%></td>
+            <td><%=row.hit%></td>
+            </a>
+        </tr>      
+        <% } %>
+    </table>
+    <table>
+        <tr>
+            <% 
+               let prev = Number(page) - 1;
+               let next = Number(page) + 1; 
+            %>
+            <td width="33%"><% if( prev >= 0 ) { %><a href="/board/list/<%=prev%>">[이전]</a><% } %></td>
+            <td><a href="/board/write">[글쓰기]</a></td>
+            <td width="33%"><% if( next < totalPage ) { %><a href="/board/list/<%=next%>">[다음]</a><% } %></td>
+        </tr>    
+    </table>
+</body>
+</html>
