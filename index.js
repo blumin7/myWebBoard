@@ -26,7 +26,8 @@ app.use(express.json()); // application/json 파싱
 app.use(express.urlencoded({extended:true})); // application/x-www-form-urlencoded 파싱
 
 // 라우터 미들웨어 등록
-app.use('/users', require('./routes/userRoutes'));
+app.use('/users', require('./routes/userRoutes')); // users 라우터 등록
+app.use('/board', require('./routes/boardRoutes')); // board 라우터 등록
 
 // 서버 실행
 app.listen(PORT, '0.0.0.0', () => {
